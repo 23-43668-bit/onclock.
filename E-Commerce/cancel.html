@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancel Order - ONCLOCK</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+    --primary: #1a1a1a;
+    --accent: #000000;
+    --bg: #f8f9fa;
+    --white: #ffffff;
+    --gray: #888888;
+    --light-gray: #e0e0e0;
+    --shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--primary);
+    padding-bottom: 20px;
+}
+
+/* Header */
+header {
+    padding: 20px;
+    background: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--primary);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.orders-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+.orders-btn:hover {
+    background: var(--bg);
+}
+
+/* Cancel Header */
+.cancel-header {
+    padding: 20px;
+    background: var(--white);
+    margin-bottom: 1px;
+}
+
+.cancel-header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.cancel-header p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* Cancel Content */
+.cancel-content {
+    background: var(--white);
+    padding: 20px;
+}
+
+.order-summary {
+    background: var(--bg);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.order-summary h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--primary);
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.item-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-right: 15px;
+}
+
+.item-details {
+    flex: 1;
+}
+
+.item-name {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.item-price {
+    color: black;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 18px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--light-gray);
+}
+
+/* Cancel Reasons */
+.cancel-reasons h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.reasons-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.reason-option {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border: 2px solid var(--light-gray);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.reason-option:hover {
+    border-color: var(--accent);
+    background: rgba(255, 107, 107, 0.05);
+}
+
+.reason-option.selected {
+    border-color: var(--accent);
+    background: rgba(255, 107, 107, 0.1);
+}
+
+.reason-option input[type="radio"] {
+    margin-right: 12px;
+    width: 18px;
+    height: 18px;
+    accent-color: black;
+}
+
+.reason-option span {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Other Reason Textarea */
+.other-reason {
+    margin-top: 20px;
+}
+
+.other-reason textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--light-gray);
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    resize: vertical;
+    min-height: 100px;
+    transition: border-color 0.3s;
+}
+
+.other-reason textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* Cancel Actions */
+.cancel-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--light-gray);
+}
+
+.btn-secondary, .btn-primary {
+    flex: 1;
+    padding: 15px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s;
+    border: none;
+}
+
+.btn-secondary {
+    background: var(--bg);
+    color: var(--primary);
+    border: 2px solid var(--light-gray);
+}
+
+.btn-secondary:hover {
+    background: #FF6B6B;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #515151;
+}
+
+.btn-primary:disabled {
+    background: var(--light-gray);
+    cursor: not-allowed;
+}
+
+/* Success Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--white);
+    width: 90%;
+    max-width: 400px;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+}
+
+.success-icon {
+    font-size: 64px;
+    color: #4CAF50;
+    margin-bottom: 20px;
+}
+
+.modal-content h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    color: var(--gray);
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.refund-info {
+    background: var(--bg);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.refund-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.refund-row:last-child {
+    margin-bottom: 0;
+}
+
+.refund-row.total {
+    font-weight: 600;
+    font-size: 16px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--light-gray);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+}
+    </style>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <header>
+        <button class="back-btn" onclick="window.location.href='order.html'">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <div class="logo">ONCLOCK.</div>
+        <div class="header-actions">
+        </div>
+    </header>
+
+    <main>
+        <div class="cancel-header">
+            <h1>Cancel Order</h1>
+            <p>Please select a reason for cancellation</p>
+        </div>
+
+        <div class="cancel-content">
+            <div class="order-summary">
+                <h3>Order #<span id="cancelOrderId">-</span></h3>
+                <div id="cancelOrderItems">
+                    <!-- Order items will be dynamically added -->
+                </div>
+                <div class="order-total">
+                    <span>Total:</span>
+                    <span id="cancelOrderTotal">-</span>
+                </div>
+            </div>
+
+            <div class="cancel-reasons">
+                <h3>Select Reason</h3>
+                <div class="reasons-list">
+                    <label class="reason-option">
+                        <input type="radio" name="cancelReason" value="No longer needed">
+                        <span>No longer needed</span>
+                    </label>
+                    <label class="reason-option">
+                        <input type="radio" name="cancelReason" value="Found better price">
+                        <span>Found better price</span>
+                    </label>
+                    <label class="reason-option">
+                        <input type="radio" name="cancelReason" value="Shipping takes too long">
+                        <span>Shipping takes too long</span>
+                    </label>
+                    <label class="reason-option">
+                        <input type="radio" name="cancelReason" value="Wrong size/color">
+                        <span>Wrong size/color</span>
+                    </label>
+                    <label class="reason-option">
+                        <input type="radio" name="cancelReason" value="Change of mind">
+                        <span>Change of mind</span>
+                    </label>
+                    <label class="reason-option">
+                        <input type="radio" name="cancelReason" value="Other">
+                        <span>Other reason</span>
+                    </label>
+                </div>
+
+                <div class="other-reason" id="otherReason" style="display: none;">
+                    <textarea placeholder="Please specify your reason..." id="otherReasonText"></textarea>
+                </div>
+            </div>
+
+            <div class="cancel-actions">
+                <button class="btn-secondary" onclick="window.location.href='order.html'">Go Back</button>
+                <button class="btn-primary" id="confirmCancel" disabled>Confirm Cancellation</button>
+            </div>
+        </div>
+    </main>
+
+<script>
+    let currentOrder = null;
+
+const formatPeso = (amt) => '₱' + Number(amt || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+function initCancelPage() {
+    // Get order ID from URL or localStorage
+    const urlParams = new URLSearchParams(window.location.search);
+    const orderId = urlParams.get('orderId') || localStorage.getItem('currentOrderId');
+    
+    if (!orderId) {
+        if (window.UI && UI.toast) UI.toast('No order selected for cancellation');
+        else alert('No order selected for cancellation');
+        setTimeout(()=> window.location.href = 'order.html', 700);
+        return;
+    }
+    
+    loadOrderDetails(orderId);
+    setupEventListeners();
+}
+
+function loadOrderDetails(orderId) {
+    const email = localStorage.getItem('loggedInEmail');
+    const ordersKey = email ? `orders_${email}` : 'orders';
+    const orders = JSON.parse(localStorage.getItem(ordersKey)) || [];
+    currentOrder = orders.find(order => order.id == orderId);
+    
+    if (!currentOrder) {
+        if (window.UI && UI.toast) UI.toast('Order not found');
+        else alert('Order not found');
+        setTimeout(()=> window.location.href = 'order.html', 700);
+        return;
+    }
+    
+    // Display order information
+    document.getElementById('cancelOrderId').textContent = currentOrder.id;
+    document.getElementById('cancelOrderTotal').textContent = formatPeso(currentOrder.total);
+    
+    // Display order items
+    const itemsContainer = document.getElementById('cancelOrderItems');
+    itemsContainer.innerHTML = currentOrder.items.map(item => {
+        const imgSrc = item.image || item.img || '';
+        const price = Number(item.price || 0);
+        return `
+        <div class="order-item">
+            <img src="${imgSrc}" class="item-img" alt="${item.name}">
+            <div class="item-details">
+                <div class="item-name">${item.name}</div>
+                <div class="item-price">${formatPeso(price)} x ${item.quantity}</div>
+            </div>
+        </div>
+    `;
+    }).join('');
+}
+
+function setupEventListeners() {
+    // Radio button selection
+    document.querySelectorAll('input[name="cancelReason"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            updateReasonSelection();
+            toggleConfirmButton();
+            
+            // Show/hide other reason textarea
+            if (this.value === 'Other') {
+                document.getElementById('otherReason').style.display = 'block';
+            } else {
+                document.getElementById('otherReason').style.display = 'none';
+            }
+        });
+    });
+    
+    // Other reason text input
+    document.getElementById('otherReasonText').addEventListener('input', toggleConfirmButton);
+    
+    // Confirm cancellation button
+    document.getElementById('confirmCancel').addEventListener('click', confirmCancellation);
+}
+
+function updateReasonSelection() {
+    // Update visual selection state
+    document.querySelectorAll('.reason-option').forEach(option => {
+        option.classList.remove('selected');
+    });
+    
+    const selectedRadio = document.querySelector('input[name="cancelReason"]:checked');
+    if (selectedRadio) {
+        selectedRadio.closest('.reason-option').classList.add('selected');
+    }
+}
+
+function toggleConfirmButton() {
+    const selectedReason = document.querySelector('input[name="cancelReason"]:checked');
+    const confirmButton = document.getElementById('confirmCancel');
+    
+    if (selectedReason) {
+        if (selectedReason.value === 'Other') {
+            const otherText = document.getElementById('otherReasonText').value.trim();
+            confirmButton.disabled = !otherText;
+        } else {
+            confirmButton.disabled = false;
+        }
+    } else {
+        confirmButton.disabled = true;
+    }
+}
+
+function confirmCancellation() {
+    if (!currentOrder) return;
+    
+    const selectedReason = document.querySelector('input[name="cancelReason"]:checked');
+    if (!selectedReason) {
+        if (window.UI && UI.toast) UI.toast('Please select a cancellation reason');
+        else alert('Please select a cancellation reason');
+        return;
+    }
+    
+    let reasonText = selectedReason.value;
+    if (reasonText === 'Other') {
+        reasonText = document.getElementById('otherReasonText').value.trim();
+        if (!reasonText) {
+            if (window.UI && UI.toast) UI.toast('Please specify your reason');
+            else alert('Please specify your reason');
+            return;
+        }
+    }
+    
+    // Update order status
+    const email = localStorage.getItem('loggedInEmail');
+    const ordersKey = email ? `orders_${email}` : 'orders';
+    const orders = JSON.parse(localStorage.getItem(ordersKey)) || [];
+    const orderIndex = orders.findIndex(order => order.id == currentOrder.id);
+    
+    if (orderIndex !== -1) {
+        orders[orderIndex].status = 'Cancelled';
+        orders[orderIndex].cancellationReason = reasonText;
+        orders[orderIndex].cancelledAt = new Date().toISOString();
+        localStorage.setItem(ordersKey, JSON.stringify(orders));
+        
+        // Show success modal
+        showSuccessModal(orders[orderIndex]);
+    }
+}
+
+function showSuccessModal(order) {
+    // Build message content as element to pass to UI.modal
+    const msg = document.createElement('div');
+    msg.innerHTML = `
+        <div style="text-align:center;margin-bottom:8px;color:#28a745;font-size:36px"><i class="fas fa-check-circle"></i></div>
+        <p style="margin:0 0 12px;text-align:center">Your order has been successfully cancelled. Refund will be processed within 3-5 business days.</p>
+        <div style="margin-top:8px">
+            <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #f0f0f0"><strong>Order ID:</strong><span>#${order.id}</span></div>
+            <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #f0f0f0"><strong>Refund Amount:</strong><span>${formatPeso(order.total)}</span></div>
+            <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #f0f0f0"><strong>Cancellation Reason:</strong><span>${order.cancellationReason}</span></div>
+        </div>
+    `;
+
+    UI.modal('Order Cancelled', msg, [
+        {label: 'View Orders', className: 'ui-btn', onClick: goToOrders},
+        {label: 'Continue Shopping', className: 'ui-btn-primary', onClick: goToHome}
+    ]);
+}
+
+function goToOrders() {
+    window.location.href = 'order.html';
+}
+
+function goToHome() {
+    window.location.href = 'index.html';
+}
+
+document.addEventListener('DOMContentLoaded', initCancelPage);
+</script>
+<script src="ui.js"></script>
+</body>
+</html>

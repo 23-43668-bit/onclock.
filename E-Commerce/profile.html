@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - ONCLOCK</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #ff6b6b;
+            --peach: #ff9a8b;
+            --bg: #f8f9fa;
+            --white: #ffffff;
+            --gray: #888888;
+            --light-gray: #e0e0e0;
+            --shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--primary);
+            padding-bottom: 80px;
+        }
+        
+        /* Header */
+        header {
+            padding: 20px;
+            background: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .settings-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .settings-btn:hover {
+            background: var(--bg);
+        }
+        
+        .container {
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .profile-section {
+            text-align: center;
+            margin-bottom: 30px;
+            background: var(--white);
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--peach), var(--accent));
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            border: 4px solid var(--white);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.2);
+        }
+        
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-name {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        
+        .profile-email {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .edit-profile-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .edit-profile-btn:hover {
+            background: #333;
+        }
+        
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: var(--gray);
+        }
+        
+        .quick-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .link-item {
+            background: var(--white);
+            border: none;
+            padding: 18px 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: left;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+            color: var(--primary);
+        }
+        
+        .link-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            background: linear-gradient(135deg, var(--white), #fff9f9);
+        }
+        
+        .link-item i {
+            margin-right: 15px;
+            font-size: 20px;
+            color: var(--accent);
+            width: 24px;
+            text-align: center;
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 10px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+            z-index: 1000;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 12px;
+            transition: 0.3s;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        .nav-item.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .nav-item.active i {
+            color: var(--accent);
+        }
+        
+        /* Edit Profile Page Styles */
+        .edit-profile-container {
+            display: none;
+        }
+        
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--primary);
+            padding: 5px;
+        }
+        
+        .edit-profile-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--primary);
+        }
+        
+        .profile-box {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-size: 15px;
+            border: 2px solid var(--light-gray);
+            transition: all 0.3s;
+            background: var(--white);
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+        
+        .avatar-edit-section {
+            text-align: center;
+            margin-bottom: 25px;
+            background: var(--white);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .avatar-remove-btn {
+            display: inline-block;
+            margin-top: 12px;
+            background: transparent;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: underline;
+            transition: 0.3s;
+        }
+        
+        .avatar-remove-btn:hover {
+            color: var(--accent);
+        }
+        
+        .save-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 16px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .save-btn:hover {
+            background: #333;
+        }
+        
+        /* Settings Dropdown */
+        .settings-dropdown {
+            position: absolute;
+            top: 70px;
+            right: 20px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            padding: 10px 0;
+            min-width: 180px;
+            display: none;
+            z-index: 1000;
+        }
+        
+        .settings-dropdown.show {
+            display: block;
+        }
+        
+        .dropdown-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font-size: 14px;
+            color: var(--primary);
+        }
+        
+        .dropdown-item:hover {
+            background: var(--bg);
+        }
+        
+        .dropdown-item i {
+            color: var(--accent);
+            width: 20px;
+        }
+        
+        .dropdown-item.logout {
+            color: #ff4757;
+            border-top: 1px solid var(--light-gray);
+            margin-top: 5px;
+            padding-top: 15px;
+        }
+        
+        .dropdown-item.logout i {
+            color: #ff4757;
+        }
+    </style>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <!-- Main Profile Page -->
+    <div class="container profile-container">
+        <header>
+            <div class="logo">ONCLOCK.</div>
+            <div class="header-actions">
+                <button class="settings-btn" onclick="toggleSettings()">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+            
+            <!-- Settings Dropdown -->
+            <div class="settings-dropdown" id="settingsDropdown">
+                <button class="dropdown-item">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifications</span>
+                </button>
+                <button class="dropdown-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Privacy & Security</span>
+                </button>
+                <button class="dropdown-item logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </header>
+        
+        <div class="profile-section">
+            <div class="profile-avatar" id="profileAvatar">
+                <i class="fas fa-user" id="avatarDefaultIcon"></i>
+            </div>
+            <div class="profile-name" id="profileNameDisplay">User Name</div>
+            <div class="profile-email" id="profileEmailDisplay">user@example.com</div>
+            <button class="edit-profile-btn" onclick="showEditProfile()">Edit Profile</button>
+        </div>
+        
+        <div class="profile-stats">
+            <div class="stat-item">
+                <div class="stat-value" id="ordersCount">0</div>
+                <div class="stat-label">Orders</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="cartItemsCount">0</div>
+                <div class="stat-label">Cart Items</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="joinedDate">2023</div>
+                <div class="stat-label">Member Since</div>
+            </div>
+        </div>
+        
+        <div class="quick-links">
+            <button class="link-item" onclick="window.location.href='order.html'">
+                <i class="fas fa-box"></i> My Orders
+            </button>
+            <button class="link-item" onclick="window.location.href='cart.html'">
+                <i class="fas fa-shopping-bag"></i> My Cart
+            </button>
+            <button class="link-item" onclick="window.location.href='shopnow.html'">
+                <i class="fas fa-heart"></i> Wishlist
+            </button>
+            <button class="link-item">
+                <i class="fas fa-question-circle"></i> Help & Support
+            </button>
+        </div>
+    </div>
+    
+    <!-- Edit Profile Page -->
+    <div class="container edit-profile-container">
+        <header>
+            <button class="back-btn" onclick="showMainProfile()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="edit-profile-title">Edit Profile</div>
+            <div style="width: 24px;"></div>
+        </header>
+        
+        <div class="avatar-edit-section">
+            <div class="profile-avatar" id="editProfileAvatar" onclick="triggerAvatarUpload()">
+                <i class="fas fa-user" id="editAvatarDefaultIcon"></i>
+                <span style="position: absolute; bottom: 5px; background: rgba(0,0,0,0.7); color: white; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 500;">Edit</span>
+            </div>
+            <input type="file" id="avatarInput" accept="image/*" style="display:none" />
+            <button class="avatar-remove-btn" id="avatarRemoveBtn" onclick="removeAvatar()">Remove Photo</button>
+        </div>
+        
+        <div class="profile-box">
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="profileName" placeholder="Enter your full name">
+            </div>
+            
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="profileEmail" placeholder="Enter your email">
+            </div>
+            
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="tel" id="profilePhone" placeholder="Enter your phone number">
+            </div>
+            
+            <div class="input-group">
+                <label>Shipping Address</label>
+                <input type="text" id="profileAddress" placeholder="Enter your address">
+            </div>
+            
+            <button class="save-btn" onclick="saveProfile()">Save Changes</button>
+        </div>
+    </div>
+    
+    <nav class="bottom-nav">
+        <button class="nav-item" onclick="window.location.href='index.html'">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </button>
+        <button class="nav-item" onclick="window.location.href='shopnow.html'">
+            <i class="fas fa-search"></i>
+            <span>Shop</span>
+        </button>
+        <button class="nav-item active">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </button>
+    </nav>
+
+    <script>
+        // Check if user is logged in
+        function checkLogin() {
+            const email = localStorage.getItem("loggedInEmail");
+            if (!email) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+        
+        // Load profile data
+        function loadProfile() {
+            if (!checkLogin()) return;
+            
+            const email = localStorage.getItem("loggedInEmail");
+            const profile = JSON.parse(localStorage.getItem(`profile_${email}`)) || {};
+            
+            // Set profile data on main page
+            document.getElementById("profileNameDisplay").textContent = profile.name || "User Name";
+            document.getElementById("profileEmailDisplay").textContent = profile.email || email;
+            
+            // Set profile data on edit page
+            document.getElementById("profileName").value = profile.name || "";
+            document.getElementById("profileEmail").value = profile.email || email;
+            document.getElementById("profilePhone").value = profile.phone || "";
+            document.getElementById("profileAddress").value = profile.address || "";
+            
+            // Set member since date
+            if (profile.joined) {
+                const joinDate = new Date(profile.joined);
+                document.getElementById("joinedDate").textContent = joinDate.getFullYear();
+            } else {
+                document.getElementById("joinedDate").textContent = new Date().getFullYear();
+            }
+            
+            // Set avatar if exists
+            if (profile.image) {
+                setAvatarImage(profile.image, "profileAvatar");
+                setAvatarImage(profile.image, "editProfileAvatar");
+                document.getElementById('avatarRemoveBtn').style.display = 'inline-block';
+            }
+            
+            // Load stats
+            loadStats();
+        }
+        
+        // Load user stats
+        function loadStats() {
+            const email = localStorage.getItem("loggedInEmail");
+            
+            // Orders count
+            const orders = JSON.parse(localStorage.getItem(`orders_${email}`)) || [];
+            document.getElementById("ordersCount").textContent = orders.length;
+            
+            // Cart items count
+            const cart = JSON.parse(localStorage.getItem(`cart_${email}`)) || [];
+            const cartItemsCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById("cartItemsCount").textContent = cartItemsCount;
+        }
+        
+        // Toggle settings dropdown
+        function toggleSettings() {
+            const dropdown = document.getElementById('settingsDropdown');
+            dropdown.classList.toggle('show');
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('settingsDropdown');
+            const settingsBtn = document.querySelector('.settings-btn');
+            
+            if (!settingsBtn.contains(event.target) && !dropdown.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+        
+        // Show edit profile page
+        function showEditProfile() {
+            document.querySelector('.profile-container').style.display = 'none';
+            document.querySelector('.edit-profile-container').style.display = 'block';
+            document.getElementById('settingsDropdown').classList.remove('show');
+        }
+        
+        // Show main profile page
+        function showMainProfile() {
+            document.querySelector('.profile-container').style.display = 'block';
+            document.querySelector('.edit-profile-container').style.display = 'none';
+        }
+        
+        // Save profile data
+        function saveProfile() {
+            const email = localStorage.getItem("loggedInEmail");
+            if (!email) return;
+            
+            const name = document.getElementById("profileName").value.trim();
+            const userEmail = document.getElementById("profileEmail").value.trim();
+            
+            if (!name || !userEmail) {
+                if (window.UI && UI.toast) UI.toast('Please fill in name and email fields');
+                else alert('Please fill in name and email fields');
+                return;
+            }
+            
+            const img = document.getElementById('avatarImg');
+            const editImg = document.getElementById('editAvatarImg');
+            
+            const profile = {
+                name: name,
+                email: userEmail,
+                phone: document.getElementById("profilePhone").value,
+                address: document.getElementById("profileAddress").value,
+                image: img ? img.src : (editImg ? editImg.src : null),
+                joined: localStorage.getItem(`profile_${email}`) ? 
+                    JSON.parse(localStorage.getItem(`profile_${email}`)).joined : 
+                    new Date().toISOString()
+            };
+            
+            localStorage.setItem(`profile_${email}`, JSON.stringify(profile));
+            
+            // Update main profile page
+            document.getElementById("profileNameDisplay").textContent = profile.name;
+            document.getElementById("profileEmailDisplay").textContent = profile.email;
+            
+            showMainProfile();
+            
+            // Show success message
+            if (window.UI && UI.toast) UI.toast('Profile updated successfully!');
+            else alert('Profile updated successfully!');
+        }
+        
+        // Logout function
+        function logout() {
+            UI.confirm('Are you sure you want to logout?', function(ok){
+                if (ok) {
+                    localStorage.removeItem("loggedInEmail");
+                    window.location.href = 'login.html';
+                }
+            });
+        }
+        
+        // Avatar functions
+        function triggerAvatarUpload() { 
+            document.getElementById('avatarInput').click(); 
+        }
+        
+        function handleAvatarChange(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            // Check file size (max 2MB)
+            if (file.size > 2 * 1024 * 1024) {
+                if (window.UI && UI.toast) UI.toast('Please select an image smaller than 2MB');
+                else alert('Please select an image smaller than 2MB');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(ev) { 
+                setAvatarImage(ev.target.result, "editProfileAvatar");
+                setAvatarImage(ev.target.result, "profileAvatar");
+                document.getElementById('avatarRemoveBtn').style.display = 'inline-block';
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        function setAvatarImage(src, containerId) {
+            const avatar = document.getElementById(containerId);
+            const defaultIcon = document.getElementById(containerId === "profileAvatar" ? "avatarDefaultIcon" : "editAvatarDefaultIcon");
+            
+            if (defaultIcon) defaultIcon.style.display = 'none';
+            
+            let img = document.getElementById(containerId === "profileAvatar" ? "avatarImg" : "editAvatarImg");
+            if (!img) { 
+                img = document.createElement('img'); 
+                img.id = containerId === "profileAvatar" ? "avatarImg" : "editAvatarImg"; 
+                avatar.appendChild(img); 
+            }
+            img.src = src;
+            img.style.width = '100%';
+            img.style.height = '100%';
+            img.style.objectFit = 'cover';
+            img.style.borderRadius = '50%';
+        }
+        
+        function removeAvatar() {
+            const editAvatar = document.getElementById('editProfileAvatar');
+            const mainAvatar = document.getElementById('profileAvatar');
+            const editDefaultIcon = document.getElementById('editAvatarDefaultIcon');
+            const mainDefaultIcon = document.getElementById('avatarDefaultIcon');
+            
+            const editImg = document.getElementById('editAvatarImg');
+            const mainImg = document.getElementById('avatarImg');
+            
+            if (editImg) editImg.remove();
+            if (mainImg) mainImg.remove();
+            
+            if (editDefaultIcon) editDefaultIcon.style.display = 'block';
+            if (mainDefaultIcon) mainDefaultIcon.style.display = 'block';
+            
+            document.getElementById('avatarRemoveBtn').style.display = 'none';
+            
+            const email = localStorage.getItem("loggedInEmail");
+            if (!email) return;
+            
+            const profile = JSON.parse(localStorage.getItem(`profile_${email}`)) || {};
+            delete profile.image;
+            localStorage.setItem(`profile_${email}`, JSON.stringify(profile));
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProfile();
+            
+            const input = document.getElementById('avatarInput');
+            if (input) input.addEventListener('change', handleAvatarChange);
+        });
+    </script>
+    <script src="ui.js"></script>
+</body>
+</html>

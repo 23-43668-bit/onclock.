@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order History - ONCLOCK</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #ff6b6b;
+            --bg: #f8f9fa;
+            --white: #ffffff;
+            --gray: #888888;
+            --light-gray: #e0e0e0;
+            --shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--primary);
+            padding-bottom: 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 20px;
+            background: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-icon {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .cart-icon:hover {
+            background: var(--bg);
+        }
+
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            font-size: 10px;
+            padding: 3px 6px;
+            border-radius: 50%;
+        }
+
+        /* Order Header */
+        .order-header {
+            padding: 20px;
+            background: var(--white);
+            margin-bottom: 1px;
+        }
+
+        .order-header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .order-count {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* Order List */
+        .order-list {
+            padding: 20px;
+            display: grid;
+            gap: 16px;
+            grid-template-columns: 1fr;
+        }
+
+        /* Order card */
+        .order-item {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            cursor: default;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .order-item:hover {
+            transform: translateY(-4px);
+        }
+
+        .order-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .order-info .left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .order-info h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .order-info p { margin: 0; color: var(--gray); font-size: 13px }
+
+        .order-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-pill {
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 12px;
+            color: white;
+        }
+
+        .status-processing { background: #f97316; } /* orange */
+        .status-shipped { background: #2563eb; } /* blue */
+        .status-delivered { background: #10b981; } /* green */
+        .status-cancelled { background: #ef4444; } /* red */
+
+        .eta-badge {
+            background: linear-gradient(90deg, rgba(255,107,107,0.08), rgba(255,107,107,0.02));
+            color: var(--accent);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        /* Products within an order */
+        .order-products { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px }
+
+        .order-product { display: flex; gap: 12px; align-items: center }
+        .order-product img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px }
+        .prod-name { font-weight: 600; font-size: 14px }
+        .prod-qty { color: var(--gray); font-size: 13px }
+        .prod-price { color: var(--accent); font-weight: 700 }
+
+        .order-total { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px dashed var(--light-gray) }
+
+        .order-total .label { color: var(--gray); font-weight: 600 }
+        .order-total .amount { font-size: 18px; font-weight: 800; color: var(--primary) }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--white);
+            margin: 20px;
+            border-radius: 20px;
+            display: none;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            color: var(--light-gray);
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+        }
+
+        /* Success Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            width: 90%;
+            max-width: 400px;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 64px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        .modal-content h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .modal-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .order-details {
+            background: var(--bg);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .detail-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--primary);
+            border: 1px solid #ddd;
+            padding: 12px 20px;
+            border-radius: 30px;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .btn-cancel {
+            background: #111827; /* dark */
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .btn-cancel:hover { opacity: 0.95 }
+    </style>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <header>
+        <button class="back-btn" onclick="window.location.href='index.html'">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <div class="logo">ONCLOCK.</div>
+        <div class="header-actions"></div>
+    </header>
+
+    <main>
+        <div class="order-header">
+            <h1>Order History</h1>
+            <div class="order-count" id="orderCount">0 orders</div>
+        </div>
+
+        <div id="orderList" class="order-list">
+            <!-- Orders will appear here -->
+        </div>
+
+        <div id="emptyState" class="empty-state">
+            <i class="fas fa-box-open"></i>
+            <h3>No orders yet</h3>
+            <p>Start shopping to see your orders here</p>
+            <button class="btn-primary" onclick="window.location.href='shopnow.html'">Start Shopping</button>
+        </div>
+
+        <!-- Success Modal -->
+        <div class="modal" id="successModal">
+            <div class="modal-content">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Order Placed Successfully!</h2>
+                <p>Your order has been confirmed and will be shipped soon.</p>
+
+                <div class="order-details">
+                    <div class="detail-row">
+                        <span>Order ID:</span>
+                        <span id="successOrderId">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Total:</span>
+                        <span id="successOrderTotal">-</span>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn-secondary" onclick="closeSuccessModal()">Continue Shopping</button>
+                    <button class="btn-primary" onclick="viewOrderDetails()">View Details</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Initialize when page loads
+        document.addEventListener("DOMContentLoaded", function() {
+            console.log("Order page loaded - checking user...");
+            loadOrders();
+            
+            // Check for success parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('success') === 'true') {
+                const orderId = urlParams.get('orderId');
+                showSuccessModal(orderId);
+            }
+        });
+
+        // Get user-specific orders
+        function getUserOrders() {
+            const email = localStorage.getItem("loggedInEmail");
+            console.log("Getting orders for email:", email);
+            
+            if (!email) {
+                console.log("No user logged in - returning empty orders");
+                return [];
+            }
+            
+            const ordersKey = `orders_${email}`;
+            const orders = JSON.parse(localStorage.getItem(ordersKey)) || [];
+            console.log("User orders found:", orders.length);
+            return orders;
+        }
+
+        // Save user-specific orders
+        function saveUserOrders(orders) {
+            const email = localStorage.getItem("loggedInEmail");
+            console.log("Saving orders for email:", email);
+            
+            if (!email) return;
+            
+            const ordersKey = `orders_${email}`;
+            localStorage.setItem(ordersKey, JSON.stringify(orders));
+        }
+
+        // Load orders for the logged-in user
+        function loadOrders() {
+            const orders = getUserOrders();
+            const orderList = document.getElementById("orderList");
+            const emptyState = document.getElementById("emptyState");
+            const orderCount = document.getElementById("orderCount");
+
+            console.log("Loading orders:", orders);
+
+            if (orders.length === 0) {
+                emptyState.style.display = "block";
+                orderList.innerHTML = "";
+                orderCount.textContent = "0 orders";
+                return;
+            }
+
+            emptyState.style.display = "none";
+            orderList.innerHTML = "";
+            orderCount.textContent = `${orders.length} orders`;
+
+            // Sort orders by date (newest first)
+            const sortedOrders = [...orders].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            sortedOrders.forEach(order => {
+                const orderDiv = document.createElement('div');
+                orderDiv.classList.add('order-item');
+
+                const formatPeso = (amt) => 
+                    '₱' + Number(amt || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+                const productsHTML = order.items.map(item => `
+                    <div class="order-product">
+                        <img src="${item.image || item.img || 'https://via.placeholder.com/64'}" alt="${item.name}">
+                        <div style="flex:1;">
+                            <div class="prod-name">${item.name}</div>
+                            <div class="prod-variant">${item.variant || 'Default'}</div>
+                            <div class="prod-qty">x${item.quantity}</div>
+                        </div>
+                        <div class="prod-price">${formatPeso(Number(item.price || 0))}</div>
+                    </div>
+                `).join('');
+
+                orderDiv.innerHTML = `
+                    ${order.estimatedArrival ? `
+                        <div style="margin-bottom:8px">
+                            <span class="eta-badge">
+                                <i class="fas fa-truck" style="margin-right:8px"></i>
+                                Estimated delivery :
+                                <strong style="color:#059669; margin-left:6px">${order.estimatedArrival}</strong>
+                            </span>
+                        </div>` : ''}
+
+                    <div class="order-products">
+                        ${productsHTML}
+                    </div>
+
+                    <div class="order-total">
+                        <div class="label">Total:</div>
+                        <div class="amount">${formatPeso(order.total)}</div>
+                    </div>
+
+                    <div style="margin-top:12px; display:flex; gap:10px; justify-content:flex-end;">
+                        ${
+                            order.status && String(order.status).toLowerCase().includes('cancel')
+                            ? `<div class="status-pill status-cancelled">Cancelled</div>`
+                            : `<a href="cancel.html?orderId=${order.id}" class="btn-cancel">Cancel order</a>`
+                        }
+                    </div>
+                `;
+
+                orderList.appendChild(orderDiv);
+            });
+        }
+
+        // Show success modal
+        function showSuccessModal(orderId) {
+            const orders = getUserOrders();
+            const order = orders.find(o => String(o.id) === String(orderId));
+
+            if (order) {
+                document.getElementById('successOrderId').textContent = order.id;
+                document.getElementById('successOrderTotal').textContent = `₱${order.total.toFixed(2)}`;
+                document.getElementById('successModal').style.display = 'flex';
+
+                // Clean URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        }
+
+        // Close success modal
+        function closeSuccessModal() {
+            document.getElementById('successModal').style.display = 'none';
+            window.location.href = 'index.html';
+        }
+
+        // View order details
+        function viewOrderDetails() {
+            document.getElementById('successModal').style.display = 'none';
+            window.location.href = "order.html";
+        }
+
+        // Function to place a new order (to be called from checkout)
+        function placeOrder(cartItems, total, shippingInfo, paymentMethod) {
+            const email = localStorage.getItem("loggedInEmail");
+            if (!email) {
+                if (window.UI && UI.toast) UI.toast("Please log in first!");
+                else alert("Please log in first!");
+                return false;
+            }
+
+            // Create new order object
+            const newOrder = {
+                id: Date.now(),
+                date: new Date().toLocaleString(),
+                items: [...cartItems],
+                total: total,
+                status: 'Processing',
+                paymentMethod: paymentMethod,
+                shippingInfo: shippingInfo,
+                estimatedArrival: getEstimatedArrivalDate(),
+                location: 'Warehouse'
+            };
+
+            // Save to user-specific orders
+            const orders = getUserOrders();
+            orders.unshift(newOrder);
+            saveUserOrders(orders);
+
+            console.log("New order placed:", newOrder);
+            return newOrder.id;
+        }
+
+        // Helper function to calculate estimated arrival
+        function getEstimatedArrivalDate() {
+            const estDate = new Date();
+            estDate.setDate(estDate.getDate() + 2); // 2 days from now
+            return estDate.toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        // Initialize with sample data for testing (remove in production)
+        function initializeSampleData() {
+            const orders = getUserOrders();
+            if (orders.length === 0) {
+                const sampleOrders = [
+                    {
+                        id: "123456789",
+                        date: "Dec 15, 2023, 2:30 PM",
+                        items: [
+                            {
+                                id: "1",
+                                name: "OWN THE HOUR, RULE THE DAY (Black, M)",
+                                price: 599,
+                                image: "https://via.placeholder.com/64",
+                                quantity: 1,
+                                variant: "Black, M"
+                            }
+                        ],
+                        total: 599,
+                        status: "Delivered",
+                        paymentMethod: "cod",
+                        shippingInfo: {
+                            name: "John Carter",
+                            phone: "+1 555-1234",
+                            street: "123 Fashion Street",
+                            city: "New York City",
+                            zipCode: "10001"
+                        },
+                        estimatedArrival: "Dec 17, 2023",
+                        location: "Delivered"
+                    },
+                    {
+                        id: "987654321",
+                        date: "Dec 10, 2023, 10:15 AM",
+                        items: [
+                            {
+                                id: "3",
+                                name: "ONCLOCK BIG TEXT (White, L)",
+                                price: 499,
+                                image: "https://via.placeholder.com/64",
+                                quantity: 2,
+                                variant: "White, L"
+                            },
+                            {
+                                id: "5",
+                                name: "MASTER YOUR MINUTES (Black, XL)",
+                                price: 499,
+                                image: "https://via.placeholder.com/64",
+                                quantity: 1,
+                                variant: "Black, XL"
+                            }
+                        ],
+                        total: 1497,
+                        status: "Processing",
+                        paymentMethod: "gcash",
+                        shippingInfo: {
+                            name: "John Carter",
+                            phone: "+1 555-1234",
+                            street: "123 Fashion Street",
+                            city: "New York City",
+                            zipCode: "10001"
+                        },
+                        estimatedArrival: "Dec 12, 2023",
+                        location: "Warehouse"
+                    }
+                ];
+                
+                saveUserOrders(sampleOrders);
+                loadOrders();
+            }
+        }
+
+        // Uncomment the line below to initialize with sample data for testing
+        // initializeSampleData();
+    </script>
+    <script src="ui.js"></script>
+</body>
+</html>

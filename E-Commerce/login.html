@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ONCLOCK</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #000000;
+            --bg: #f8f9fa;
+            --white: #ffffff;
+            --gray: #888888;
+            --light-gray: #e0e0e0;
+            --shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-container {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--primary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: var(--white);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.1);
+        }
+
+        .auth-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .auth-btn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .auth-link {
+            margin-top: 25px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .auth-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-link a:hover {
+            text-decoration: underline;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--primary);
+            padding: 10px;
+        }
+
+        /* Toast notification */
+        .app-toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.85);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 220ms ease;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .app-toast.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @media (max-width: 480px) {
+            .auth-container {
+                padding: 30px 20px;
+            }
+            
+            .back-btn {
+                top: 10px;
+                left: 10px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <button class="back-btn" onclick="window.location.href='index.html'">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+
+    <div class="auth-container">
+        <div class="logo">ONCLOCK.</div>
+        <h2>Welcome Back</h2>
+        
+        <div class="form-group">
+            <label class="form-label" for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" class="form-input" placeholder="Enter your email">
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password">
+        </div>
+        
+        <button class="auth-btn" onclick="login()">Sign In</button>
+        
+        <div class="auth-link">
+            Don't have an account? <a href="signup.html">Create Account</a>
+        </div>
+    </div>
+
+    <script>
+        // Toast helper (delegates to UI.toast when available)
+        function showToast(message, duration = 3000) {
+            if (window.UI && UI.toast) {
+                UI.toast(message, { duration });
+                return;
+            }
+            let toast = document.getElementById('appToast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'appToast';
+                toast.className = 'app-toast';
+                document.body.appendChild(toast);
+            }
+            toast.textContent = message;
+            toast.classList.add('show');
+            if (toast._timeout) clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => toast.classList.remove('show'), duration);
+        }
+
+        // Enter key support
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('.form-input');
+            inputs.forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        login();
+                    }
+                });
+            });
+
+            // Check if user is already logged in
+            const loggedInEmail = localStorage.getItem("loggedInEmail");
+            if (loggedInEmail) {
+                console.log("User is already logged in:", loggedInEmail);
+            }
+        });
+
+        function login() {
+            const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+            const password = document.getElementById("loginPassword").value;
+
+            // Validation
+            if (!email || !password) {
+                showToast("Please enter email and password.");
+                return;
+            }
+
+            if (!validateEmail(email)) {
+                showToast("Please enter a valid email address.");
+                return;
+            }
+
+            // Check if user exists in LocalStorage
+            const users = JSON.parse(localStorage.getItem("users")) || [];
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                // Set user session
+                localStorage.setItem("loggedInEmail", email);
+                
+                // Set profile data for compatibility
+                localStorage.setItem("profile", JSON.stringify({
+                    name: user.name,
+                    email: email,
+                    address: "",
+                    image: null
+                }));
+                
+                // Initialize user data if it doesn't exist (for backward compatibility)
+                if (!localStorage.getItem(`orders_${email}`)) {
+                    localStorage.setItem(`orders_${email}`, JSON.stringify([]));
+                }
+                if (!localStorage.getItem(`cart_${email}`)) {
+                    localStorage.setItem(`cart_${email}`, JSON.stringify([]));
+                }
+                if (!localStorage.getItem(`profile_${email}`)) {
+                    localStorage.setItem(`profile_${email}`, JSON.stringify({
+                        name: user.name,
+                        email: email,
+                        address: "",
+                        image: null
+                    }));
+                }
+
+                showToast("Login successful!");
+                
+                // Redirect to profile after short delay
+                setTimeout(() => {
+                    window.location.href = 'profile.html';
+                }, 1000);
+            } else {
+                showToast("Invalid email or password.");
+            }
+        }
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+    </script>
+    <script src="ui.js"></script>
+</body>
+</html>

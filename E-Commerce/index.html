@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONCLOCK | Modern Clothing Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #000000;
+            --bg: #f8f9fa;
+            --white: #ffffff;
+            --gray: #888888;
+            --light-gray: #e0e0e0;
+            --bottom-nav-height: 80px;
+            --shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--primary);
+            padding-bottom: 120px; /* Reduced padding */
+        }
+
+        /* Header */
+        header {
+            padding: 20px;
+            background: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .orders-btn, .cart-icon {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .orders-btn:hover, .cart-icon:hover {
+            background: var(--bg);
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 20px;
+        }
+
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #FF6B6B;
+            color: white;
+            font-size: 10px;
+            padding: 3px 6px;
+            border-radius: 50%;
+        }
+
+        /* Hero Slider - Updated for 1280x458 */
+        .hero-slider {
+            position: relative;
+            height: 458px;
+            max-width: 1280px;
+            margin: 20px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-content {
+            text-align: center;
+            color: white;
+        }
+
+        .slide-content h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary);
+            border: none;
+            padding: 14px 35px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .slider-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .slider-dot.active {
+            background: var(--white);
+            transform: scale(1.2);
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 40px 20px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Popular Items - New Design */
+        .popular-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .popular-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px; /* Reduced margin */
+        }
+
+        .popular-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .popular-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .popular-img-container {
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+        }
+
+        .popular-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .popular-card:hover .popular-img {
+            transform: scale(1.05);
+        }
+
+        .popular-info {
+            padding: 20px;
+        }
+
+        .popular-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .popular-stars {
+            color: #ffb400;
+            font-size: 14px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .popular-price {
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .popular-actions {
+            display: flex;
+            justify-content: center;
+        }
+
+        .view-details {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .view-details:hover {
+            background: #333;
+        }
+
+        /* Delivery Map Section */
+        .delivery-section {
+            max-width: 1280px;
+            margin: 40px auto 20px; /* Reduced margin */
+            padding: 0 20px;
+        }
+
+        .delivery-container {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .map-placeholder {
+            height: 300px;
+            background: #e9ecef;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+
+        .map-placeholder i {
+            font-size: 50px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .delivery-info {
+            text-align: center;
+        }
+
+        .delivery-info h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .delivery-info p {
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+
+        /* Footer - Horizontal Layout */
+        .footer {
+            background: #111;
+            color: #fff;
+            padding: 30px 20px;
+            margin-top: 30px; /* Reduced margin */
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            align-items: start;
+        }
+
+        .footer-section {
+            text-align: left;
+        }
+
+        .footer-section h3 {
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .footer-section p {
+            color: #d5d5d5;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .footer-socials a {
+            color: white;
+            font-size: 20px;
+            transition: 0.2s ease;
+        }
+
+        .footer-socials a:hover {
+            color: #ff6b6b;
+        }
+
+        .footer-bottom {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 10px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+            z-index: 1000;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 12px;
+            transition: 0.3s;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .nav-item.active i {
+            color: var(--accent);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-slider {
+                height: 300px;
+                border-radius: 10px;
+            }
+            
+            .slide-content h1 {
+                font-size: 28px;
+            }
+            
+            .popular-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .footer-socials {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-slider {
+                height: 200px;
+            }
+            
+            .slide-content h1 {
+                font-size: 22px;
+            }
+            
+            .btn-primary {
+                padding: 12px 25px;
+                font-size: 14px;
+            }
+            
+            .popular-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-socials a {
+                font-size: 18px;
+            }
+            
+            body {
+                padding-bottom: 100px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <header>
+        <div class="logo">ONCLOCK.</div>
+        <div class="header-actions">
+            <button class="orders-btn" onclick="window.location.href='order.html'">
+                <i class="fas fa-box"></i> Orders
+            </button>
+            <div class="cart-icon" onclick="window.location.href='cart.html'">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="badge" id="cartBadge">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Slider -->
+        <div class="hero-slider">
+            <div class="slide active" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('img/header1.1.jpg');">
+                <div class="slide-content">
+                    <h1>Express Your Style</h1>
+                    <button class="btn-primary" onclick="window.location.href='shopnow.html'">Shop Now</button>
+                </div>
+            </div>
+            <div class="slide" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('img/header2.jpg');">
+                <div class="slide-content">
+                    <h1>New Collection 2025</h1>
+                    <button class="btn-primary" onclick="window.location.href='shopnow.html'">Discover More</button>
+                </div>
+            </div>
+            <div class="slide" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('img/header3.jpg');">
+                <div class="slide-content">
+                    <h1>Limited Time Offers</h1>
+                    <button class="btn-primary" onclick="window.location.href='shopnow.html'">Shop Deals</button>
+                </div>
+            </div>
+            <div class="slider-controls">
+                <div class="slider-dot active" data-index="0"></div>
+                <div class="slider-dot" data-index="1"></div>
+                <div class="slider-dot" data-index="2"></div>
+            </div>
+        </div>
+
+        <!-- Popular Items Section -->
+        <div class="section-title">Popular Items</div>
+        <div class="popular-container">
+            <div class="popular-grid">
+                <div class="popular-card">
+                    <div class="popular-badge">BEST SELLER</div>
+                    <div class="popular-img-container">
+                        <img class="popular-img" src="img/design1.jpg" alt="OWN THE HOUR, RULE THE DAY T-Shirt">
+                    </div>
+                    <div class="popular-info">
+                        <div class="popular-name">OWN THE HOUR, RULE THE DAY</div>
+                        <div class="popular-stars">★★★★★</div>
+                        <div class="popular-price">₱599</div>
+                        <div class="popular-actions">
+                            <button class="view-details" onclick="openProductModal(this.closest('.popular-card'))">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="popular-card">
+                    <div class="popular-badge">TRENDING</div>
+                    <div class="popular-img-container">
+                        <img class="popular-img" src="img/design3.jpg" alt="CAN I GET A TIME? T-Shirt">
+                    </div>
+                    <div class="popular-info">
+                        <div class="popular-name">CAN I GET A TIME?</div>
+                        <div class="popular-stars">★★★★★</div>
+                        <div class="popular-price">₱699</div>
+                        <div class="popular-actions">
+                            <button class="view-details" onclick="openProductModal(this.closest('.popular-card'))">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="popular-card">
+                    <div class="popular-badge">NEW</div>
+                    <div class="popular-img-container">
+                        <img class="popular-img" src="img/design6.jpg" alt="ONCLOCK BIG TEXT T-Shirt">
+                    </div>
+                    <div class="popular-info">
+                        <div class="popular-name">ONCLOCK BIG TEXT</div>
+                        <div class="popular-stars">★★★★</div>
+                        <div class="popular-price">₱499</div>
+                        <div class="popular-actions">
+                            <button class="view-details" onclick="openProductModal(this.closest('.popular-card'))">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="popular-card">
+                    <div class="popular-badge">LIMITED</div>
+                    <div class="popular-img-container">
+                        <img class="popular-img" src="img/design11.png" alt="ONCLOCK NEVER CRY T-Shirt">
+                    </div>
+                    <div class="popular-info">
+                        <div class="popular-name">ONCLOCK NEVER CRY</div>
+                        <div class="popular-stars">★★★★</div>
+                        <div class="popular-price">₱599</div>
+                        <div class="popular-actions">
+                            <button class="view-details" onclick="openProductModal(this.closest('.popular-card'))">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delivery Map Section -->
+        <div class="delivery-section">
+            <div class="section-title">Delivery Area</div>
+            <div class="delivery-container">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <p>Interactive Map - Mabini, Batangas, Philippines</p>
+                </div>
+                <div class="delivery-info">
+                    <h3>We Deliver to Mabini, Batangas</h3>
+                    <p>Free delivery within Mabini for orders over ₱1000</p>
+                    <p>Delivery time: 1-2 business days</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Shop Availability</h3>
+                <p>Open Daily: 9:00 AM – 9:00 PM</p>    
+            </div>
+
+            <div class="footer-section">
+                <h3>Location</h3>
+                <p>Pulang Lupa, Mabini, Batangas, Philippines</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Established</h3>
+                <p>© ONCLOCK 2025</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="footer-socials">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>Premium Clothing & Style Expression</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="window.location.href='index.html'">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </button>
+        <button class="nav-item" onclick="window.location.href='shopnow.html'">
+            <i class="fas fa-search"></i>
+            <span>Shop</span>
+        </button>
+        <button class="nav-item" onclick="window.location.href='profile.html'">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </button>
+    </nav>
+
+    <script>
+        // Slider functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize cart badge
+            updateCartBadge();
+            
+            // Initialize slider
+            initSlider();
+        });
+
+        function initSlider() {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.slider-dot');
+            let currentSlide = 0;
+            
+            // Function to show a specific slide
+            function showSlide(index) {
+                // Hide all slides
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+                
+                // Show the selected slide
+                slides[index].classList.add('active');
+                dots[index].classList.add('active');
+                currentSlide = index;
+            }
+            
+            // Add click events to dots
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    showSlide(index);
+                });
+            });
+            
+            // Auto-advance slides every 5 seconds
+            setInterval(() => {
+                let nextSlide = (currentSlide + 1) % slides.length;
+                showSlide(nextSlide);
+            }, 5000);
+        }
+
+        // Cart functionality
+        function getCart() {
+            // Prefer per-user cart when logged in
+            const email = localStorage.getItem('loggedInEmail');
+            if (email) {
+                return JSON.parse(localStorage.getItem(`cart_${email}`)) || [];
+            }
+            return JSON.parse(localStorage.getItem('cart')) || [];
+        }
+
+        function updateCartBadge() {
+            const cart = getCart();
+            const badge = document.getElementById('cartBadge');
+            if (!badge) return;
+
+            // Show total quantity (sum of item quantities), not just number of distinct items
+            const totalQty = cart.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
+            badge.innerText = totalQty;
+        }
+
+        // Product modal function (placeholder)
+        function openProductModal(card) {
+            // This would open the product modal with details
+            // For now, redirect to shop page
+            window.location.href = 'shopnow.html';
+        }
+    </script>
+        <!-- Chatbot Widget -->
+    <div class="chatbot-widget">
+        <div class="chatbot-toggle" id="chatbotToggle">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="chatbot-container" id="chatbotContainer">
+            <div class="chatbot-header">
+                <div class="chatbot-title">
+                    <i class="fas fa-robot"></i>
+                    <span>ONCLOCK Support</span>
+                </div>
+                <button class="chatbot-close" id="chatbotClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        Hi! I'm here to help with your ONCLOCK shopping experience. How can I assist you today?
+                    </div>
+                    <div class="message-time">Just now</div>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Type your message...">
+                <button id="chatbotSend">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Chatbot Styles */
+        .chatbot-widget {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            z-index: 1001;
+        }
+
+        .chatbot-toggle {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-toggle:hover {
+            background: #333;
+            transform: scale(1.1);
+        }
+
+        .chatbot-container {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chatbot-container.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .chatbot-title i {
+            font-size: 18px;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 15px;
+            border-radius: 18px;
+            line-height: 1.4;
+        }
+
+        .bot-message {
+            align-self: flex-start;
+            background: #f1f1f1;
+            color: var(--primary);
+            border-bottom-left-radius: 5px;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message-content {
+            font-size: 14px;
+        }
+
+        .message-time {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+
+        .chatbot-input {
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        #chatbotInput {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        #chatbotInput:focus {
+            border-color: var(--primary);
+        }
+
+        #chatbotSend {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        #chatbotSend:hover {
+            background: #333;
+        }
+
+        /* Quick Replies */
+        .quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .quick-reply {
+            background: #e9ecef;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .quick-reply:hover {
+            background: #dee2e6;
+        }
+
+        @media (max-width: 480px) {
+            .chatbot-container {
+                width: 300px;
+                height: 400px;
+            }
+            
+            .chatbot-widget {
+                bottom: 80px;
+                right: 10px;
+            }
+        }
+    </style>
+
+    <script>
+        // Chatbot functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatbotToggle = document.getElementById('chatbotToggle');
+            const chatbotContainer = document.getElementById('chatbotContainer');
+            const chatbotClose = document.getElementById('chatbotClose');
+            const chatbotInput = document.getElementById('chatbotInput');
+            const chatbotSend = document.getElementById('chatbotSend');
+            const chatbotMessages = document.getElementById('chatbotMessages');
+
+            // Toggle chatbot
+            chatbotToggle.addEventListener('click', function() {
+                chatbotContainer.classList.toggle('active');
+            });
+
+            // Close chatbot
+            chatbotClose.addEventListener('click', function() {
+                chatbotContainer.classList.remove('active');
+            });
+
+            // Send message function
+            function sendMessage() {
+                const message = chatbotInput.value.trim();
+                if (message) {
+                    // Add user message
+                    addMessage(message, 'user');
+                    chatbotInput.value = '';
+
+                    // Simulate bot response
+                    setTimeout(() => {
+                        const botResponse = generateBotResponse(message);
+                        addMessage(botResponse.text, 'bot');
+                        
+                        // Add quick replies if available
+                        if (botResponse.quickReplies) {
+                            addQuickReplies(botResponse.quickReplies);
+                        }
+                    }, 1000);
+                }
+            }
+
+            // Send message on button click
+            chatbotSend.addEventListener('click', sendMessage);
+
+            // Send message on Enter key
+            chatbotInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Add message to chat
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${sender}-message`;
+                
+                const now = new Date();
+                const timeString = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                
+                messageDiv.innerHTML = `
+                    <div class="message-content">${text}</div>
+                    <div class="message-time">${timeString}</div>
+                `;
+                
+                chatbotMessages.appendChild(messageDiv);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+
+            // Add quick replies
+            function addQuickReplies(replies) {
+                const quickRepliesDiv = document.createElement('div');
+                quickRepliesDiv.className = 'quick-replies';
+                
+                replies.forEach(reply => {
+                    const button = document.createElement('button');
+                    button.className = 'quick-reply';
+                    button.textContent = reply;
+                    button.addEventListener('click', function() {
+                        addMessage(reply, 'user');
+                        setTimeout(() => {
+                            const botResponse = generateBotResponse(reply);
+                            addMessage(botResponse.text, 'bot');
+                        }, 1000);
+                    });
+                    quickRepliesDiv.appendChild(button);
+                });
+                
+                chatbotMessages.appendChild(quickRepliesDiv);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+
+            // Generate bot responses
+            function generateBotResponse(userMessage) {
+                const lowerMessage = userMessage.toLowerCase();
+                
+                if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
+                    return {
+                        text: "Hello! Welcome to ONCLOCK. I'm here to help you with product information, orders, and any questions you might have about our clothing store.",
+                        quickReplies: ['View products', 'Delivery info', 'Contact support']
+                    };
+                } else if (lowerMessage.includes('product') || lowerMessage.includes('item') || lowerMessage.includes('design')) {
+                    return {
+                        text: "We have a great collection of premium t-shirts with unique designs! You can browse all our products in the Shop section. Popular designs include 'OWN THE HOUR', 'BE PATIENT WITH YOUR GROWTH', and many more motivational quotes.",
+                        quickReplies: ['Popular items', 'Price range', 'Sizes available']
+                    };
+                } else if (lowerMessage.includes('price') || lowerMessage.includes('cost') || lowerMessage.includes('how much')) {
+                    return {
+                        text: "Our t-shirts range from ₱399 to ₱699. Plain designs start at ₱399, while our premium graphic designs are priced between ₱449-₱699 depending on the complexity.",
+                        quickReplies: ['Special offers', 'Bulk discounts', 'Payment methods']
+                    };
+                } else if (lowerMessage.includes('delivery') || lowerMessage.includes('shipping') || lowerMessage.includes('mabini')) {
+                    return {
+                        text: "We deliver throughout Mabini, Batangas! Free delivery for orders over ₱1000. Delivery usually takes 1-2 business days. We're located in Pulang Lupa, Mabini.",
+                        quickReplies: ['Delivery areas', 'Pickup option', 'Contact address']
+                    };
+                } else if (lowerMessage.includes('order') || lowerMessage.includes('track') || lowerMessage.includes('status')) {
+                    return {
+                        text: "You can check your order status in the 'Orders' section of the app. For specific order inquiries, please provide your order number and I'll help you track it.",
+                        quickReplies: ['View orders', 'Order help', 'Return policy']
+                    };
+                } else if (lowerMessage.includes('size') || lowerMessage.includes('fit') || lowerMessage.includes('measure')) {
+                    return {
+                        text: "We offer sizes S to XXL. Our t-shirts have a regular fit. If you're unsure about sizing, you can refer to our size chart in the product details or contact us for specific measurements.",
+                        quickReplies: ['Size chart', 'Exchange policy', 'Contact support']
+                    };
+                } else if (lowerMessage.includes('contact') || lowerMessage.includes('support') || lowerMessage.includes('help')) {
+                    return {
+                        text: "You can reach our customer support team through:\n• Facebook: ONCLOCK Official\n• Instagram: @onclock.official\n• Phone: (043) 123-4567\n• Email: support@onclock.com",
+                        quickReplies: ['Store hours', 'Location', 'Social media']
+                    };
+                } else {
+                    return {
+                        text: "I'm here to help! You can ask me about:\n• Product information and pricing\n• Delivery and shipping\n• Order status and tracking\n• Sizing and fit\n• Contact information\nHow can I assist you today?",
+                        quickReplies: ['Products', 'Delivery', 'Contact', 'Orders']
+                    };
+                }
+            }
+
+            // Auto-open chatbot on page load (optional)
+            // setTimeout(() => {
+            //     chatbotContainer.classList.add('active');
+            // }, 3000);
+        });
+    </script>
+        <script src="ui.js"></script>
+    </body>
+    </html>
